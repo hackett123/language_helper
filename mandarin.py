@@ -12,11 +12,12 @@ def normalize_pinyin(pinyin):
     normalized = ''.join(c for c in unicodedata.normalize('NFD', pinyin) if unicodedata.category(c) != 'Mn')
     return normalized.lower()
 
-def add(english, pinyin, simplified):
+def add(english, pinyin, simplified, entry_type='vocab'):
     new_entry = {
         "simplified": simplified,
         "pinyin": pinyin,
-        "english": english
+        "english": english,
+        "type": entry_type
     }
 
     vocab = []
@@ -76,7 +77,7 @@ def save_stats(stats):
     with open(USER_STATS_FILE, 'w', encoding='utf-8') as f:
         json.dump(stats, f, ensure_ascii=False, indent=2)
 
-def study():
+def study(grammar_only=False, no_confirm=False, no_stats=False, hanzi_mode=False):
     if not os.path.exists(VOCAB_FILE):
         print("No vocab file found. Please run `load` first.")
         return
@@ -84,13 +85,18 @@ def study():
     with open(VOCAB_FILE, 'r', encoding='utf-8') as f:
         vocab = json.load(f)
 
-    stats = load_stats()
+    if grammar_only:
+        vocab = [w for w in vocab if w.get("type") == "grammar"]
+        if not vocab:
+            print("No grammar entries found.")
+            return
+
+    stats = load_stats() if not no_stats else {}
     random.shuffle(vocab)
 
     print("Starting study session. Press 'q' at any prompt to quit.\n")
 
     for word in vocab:
-        show_chinese = random.choice([True, False])
         key = f"{word['simplified']}|{word['english']}"
         if key not in stats:
             stats[key] = {
@@ -98,49 +104,71 @@ def study():
                 "guess_english": {"right": 0, "wrong": 0}
             }
 
-        if show_chinese:
-            ans = input(f"What does '{word['simplified']}' ({word['pinyin']}) mean? Press Enter to reveal or 'q' to quit: ").strip().lower()
-            if ans == 'q':
+        if hanzi_mode:
+            if not prompt_hanzi(word):
                 break
-            print(f"→ {word['english']}\n")
-            while True:
-                correct = input("Were you correct? (y/n, q to quit): ").strip().lower()
-                if correct == 'q':
-                    break
-                if correct in ('y', 'n'):
-                    if correct == 'y':
-                        stats[key]["guess_english"]["right"] += 1
-                    else:
-                        stats[key]["guess_english"]["wrong"] += 1
-                    break
-            if correct == 'q':
+            continue
+
+        show_chinese = random.choice([True, False])
+        if show_chinese:
+            if not handle_guess_english(word, stats, key, no_confirm or no_stats):
                 break
         else:
-            ans = input(f"What is the Chinese for '{word['english']}'? Press Enter to reveal or 'q' to quit: ").strip().lower()
-            if ans == 'q':
-                break
-            print(f"→ {word['simplified']} ({word['pinyin']})\n")
-            while True:
-                correct = input("Were you correct? (y/n, q to quit): ").strip().lower()
-                if correct == 'q':
-                    break
-                if correct in ('y', 'n'):
-                    if correct == 'y':
-                        stats[key]["guess_chinese"]["right"] += 1
-                    else:
-                        stats[key]["guess_chinese"]["wrong"] += 1
-                    break
-            if correct == 'q':
+            if not handle_guess_chinese(word, stats, key, no_confirm or no_stats):
                 break
 
-    save_stats(stats)
-    print("Session ended. Stats saved to user_stats.json.")
+    if not no_stats:
+        save_stats(stats)
+        print("Session ended. Stats saved to user_stats.json.")
+    else:
+        print("Session ended. No stats saved.")
+
+
+def prompt_hanzi(word):
+    ans = input(f"What does '{word['simplified']}' mean? Press Enter to reveal or 'q' to quit: ").strip().lower()
+    if ans == 'q':
+        return False
+    print(f"→ {word['pinyin']} — {word['english']}\n")
+    return True
+
+
+def handle_guess_english(word, stats, key, auto_confirm=False):
+    ans = input(f"What does '{word['simplified']}' ({word['pinyin']}) mean? Press Enter to reveal or 'q' to quit: ").strip().lower()
+    if ans == 'q':
+        return False
+    print(f"→ {word['english']}\n")
+    if auto_confirm:
+        return True
+    return prompt_correctness(stats[key]["guess_english"])
+
+
+def handle_guess_chinese(word, stats, key, auto_confirm=False):
+    ans = input(f"What is the Chinese for '{word['english']}'? Press Enter to reveal or 'q' to quit: ").strip().lower()
+    if ans == 'q':
+        return False
+    print(f"→ {word['simplified']} ({word['pinyin']})\n")
+    if auto_confirm:
+        return True
+    return prompt_correctness(stats[key]["guess_chinese"])
+
+
+def prompt_correctness(stats_entry):
+    while True:
+        correct = input("Were you correct? (y/n, q to quit): ").strip().lower()
+        if correct == 'q':
+            return False
+        if correct == 'y':
+            stats_entry["right"] += 1
+            return True
+        if correct == 'n':
+            stats_entry["wrong"] += 1
+            return True
 
 
 # Command-line interface
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python3 mandarin.py [load/search/study] [args]")
+        print("Usage: python3 mandarin.py [load/search/study/add] [args]")
         sys.exit(1)
 
     mode = sys.argv[1]
@@ -150,9 +178,13 @@ if __name__ == "__main__":
     elif mode == 'search' and len(sys.argv) == 3:
         search(sys.argv[2])
     elif mode == 'study':
-        study()
-    elif mode == 'add' and len(sys.argv) == 5:
-        _, _, english, pinyin, simplified = sys.argv
-        add(english, pinyin, simplified)
+        grammar_flag = '--grammar_only' in sys.argv
+        no_stats_flag = '--no-stats' in sys.argv
+        hanzi_flag = '--hanzi' in sys.argv
+        study(grammar_only=grammar_flag, no_stats=no_stats_flag, hanzi_mode=hanzi_flag)
+    elif mode == 'add' and (len(sys.argv) == 5 or len(sys.argv) == 6):
+        english, pinyin, simplified = sys.argv[2:5]
+        entry_type = sys.argv[5] if len(sys.argv) == 6 else 'vocab'
+        add(english, pinyin, simplified, entry_type)
     else:
         print("Invalid usage.")

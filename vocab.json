@@ -116,7 +116,7 @@
   },
   {
     "simplified": "苹果",
-    "pinyin": "píngguò",
+    "pinyin": "píngguǒ",
     "english": "apple"
   },
   {
@@ -401,7 +401,7 @@
   },
   {
     "simplified": "星期二",
-    "pinyin": "xīnqī’èr",
+    "pinyin": "xīnqīèr",
     "english": "Tuesday"
   },
   {
@@ -558,5 +558,201 @@
     "simplified": "银行",
     "pinyin": "yínháng",
     "english": "bank"
+  },
+  {
+    "english": "what",
+    "pinyin": "shénme",
+    "simplified": "什么",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "to be called; to call",
+    "pinyin": "jiào",
+    "simplified": "叫",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "to be surnamed; surname; last name; family name",
+    "pinyin": "xìng",
+    "simplified": "姓",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "who; whom",
+    "pinyin": "shéi",
+    "simplified": "谁",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "which",
+    "pinyin": "nǎ",
+    "simplified": "哪",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "country",
+    "pinyin": "guó",
+    "simplified": "国",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "how old",
+    "pinyin": "duōdà",
+    "simplified": "多大",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "years old",
+    "pinyin": "suì",
+    "simplified": "岁",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "question particle for forming a tentative question or to indicate an expected response",
+    "pinyin": "ne",
+    "simplified": "呢",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "teacher",
+    "pinyin": "lǎoshī",
+    "simplified": "老师",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "doctor",
+    "pinyin": "yīshēng",
+    "simplified": "医生",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "student",
+    "pinyin": "xuéshēng",
+    "simplified": "学生",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "Beijing (capital of China)",
+    "pinyin": "Běijīng",
+    "simplified": "北京",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "Shanghai",
+    "pinyin": "Shànghǎi",
+    "simplified": "上海",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "New York",
+    "pinyin": "Niǔyuē",
+    "simplified": "纽约",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "London",
+    "pinyin": "Lúndūn",
+    "simplified": "伦敦",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "o'clock",
+    "pinyin": "diǎn",
+    "simplified": "点",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "(used to denote the minutes place when telling the time) minute; min",
+    "pinyin": "fēn",
+    "simplified": "分",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "now",
+    "pinyin": "xiànzài",
+    "simplified": "现在",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "to get up; to get out of bed",
+    "pinyin": "qǐchuáng",
+    "simplified": "起床",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "to sleep; to go to sleep; to go to bed",
+    "pinyin": "shuìjiào",
+    "simplified": "睡觉",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "to have a meal; to eat (a meal)",
+    "pinyin": "chīfàn",
+    "simplified": "吃饭",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "to shower; to take a shower; to bathe; to take a bath",
+    "pinyin": "xǐzǎo",
+    "simplified": "洗澡",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "early morning",
+    "pinyin": "zǎoshang",
+    "simplified": "早上",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "late morning",
+    "pinyin": "shàngwǔ",
+    "simplified": "上午",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "noon; midday",
+    "pinyin": "zhōngwǔ",
+    "simplified": "中午",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "afternoon",
+    "pinyin": "xiàwǔ",
+    "simplified": "下午",
+    "level": "hsk1",
+    "type": "vocab"
+  },
+  {
+    "english": "evening; night",
+    "pinyin": "wǎnshang",
+    "simplified": "晚上",
+    "level": "hsk1",
+    "type": "vocab"
   }
 ]
